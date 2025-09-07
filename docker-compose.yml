@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  kali-linux:
+    image: lscr.io/linuxserver/kali-linux:latest
+    container_name: kali_linux
+    security_opt: 
+    - seccomp=unconfined
+    environment:
+    - PUID=1000 
+    - PGID=1000 
+    - TZ=America/Los_Angeles 
+    - SUBFOLDER=/ 
+    - TITLE="Kali Linux"
+    ports:
+    - "3000:3000"
+    - "3001:3001"
+    restart: unless-stopped
+    networks:
+    - hackinglab
+    - default
+
+  owasp-juicebox:
+    image: bkimminich/juice-shop
+    container_name: owasp_juicebox
+    ports:
+    - "3002:3002" # Mapping port 3002 on host to 3000 on container
+    networks:
+    - hackinglab
+    restart: unless-stopped
+
+networks:
+  hackinglab:
+    driver: bridge
+    internal: true

@@ -1,0 +1,1 @@
+Connect to the juicebox instance from inside the firefox browser at `MACHINEIP:3000`doc
